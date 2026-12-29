@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Research | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #aaa;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .lens {
+        width: min(430px, 82vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        perspective: 900px;
+      }
+      .lens i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid #ffffff50;
+        border-radius: 50%;
+        background:
+          linear-gradient(#ffffff40, #ffffff40) center/1px 100% no-repeat,
+          linear-gradient(#ffffff40, #ffffff40) center/100% 1px no-repeat;
+        animation: spin 40s linear infinite;
+      }
+      .lens img {
+        width: 62%;
+        height: 62%;
+        object-fit: contain;
+        position: relative;
+        filter: drop-shadow(0 0 30px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.8rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        padding: 11px 18px;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover,
+      .btn[aria-pressed="true"] {
+        background: #fff;
+        color: #000;
+      }
+      header .btn {
+        margin-top: 20px;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .paper {
+        border-left: 3px solid #fff;
+        background: #0d0d0df0;
+        padding: 20px 24px;
+        margin-bottom: 12px;
+      }
+      input[type="number"] {
+        background: #000;
+        color: #fff;
+        border: 1px solid #777;
+        padding: 11px;
+        font: inherit;
+        width: 130px;
+        margin-right: 10px;
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 1;
+        background: #000;
+        border: 1px solid #ffffff55;
+        margin-top: 18px;
+      }
+      #read {
+        margin-top: 12px;
+        font:
+          16px ui-monospace,
+          monospace;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: #0b0b0bee;
+        padding: 28px;
+        border-top: 6px solid #444;
+        transition: 0.3s;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-6px) rotate(-0.6deg);
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Research</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="lens">
+        <i></i><img id="logo" src="logo.png" alt="RGN Research emblem" />
+      </div>
+      <h1>RGN Research</h1>
+      <p>Original research, experimentation and scientific contributions.</p>
+      <a class="btn" href="#library">Visit the library</a>
+    </header>
+    <section id="library">
+      <h2>Publications</h2>
+      <div class="tabs"></div>
+      <div id="list" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>A reproducible experiment</h2>
+      <p style="margin-bottom: 18px">
+        Estimate π by scattering random points over a square. The same seed
+        always gives the same points and the same answer, so anyone can check
+        the result.
+      </p>
+      <label>Seed <input type="number" id="seed" value="2026" /></label
+      ><button class="btn" id="run">Run experiment</button>
+      <canvas
+        id="plot"
+        width="420"
+        height="420"
+        role="img"
+        aria-label="Random points inside and outside a quarter circle"
+      ></canvas>
+      <div id="read" role="status"></div>
+    </section>
+    <section>
+      <h2>Our research work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Research projects and investigations</h3>
+          <p>Focused studies of open questions.</p>
+        </article>
+        <article class="card">
+          <h3>Scientific papers and preprints</h3>
+          <p>Findings written up for others to examine.</p>
+        </article>
+        <article class="card">
+          <h3>Technical reports</h3>
+          <p>Methods, designs and lessons in detail.</p>
+        </article>
+        <article class="card">
+          <h3>Experimental results and datasets</h3>
+          <p>Measurements and data, with how they were obtained.</p>
+        </article>
+        <article class="card">
+          <h3>Research prototypes</h3>
+          <p>Working models that put an idea to the test.</p>
+        </article>
+        <article class="card">
+          <h3>Literature reviews</h3>
+          <p>What is already known and where the gaps are.</p>
+        </article>
+        <article class="card">
+          <h3>Research collaborations</h3>
+          <p>
+            Working with researchers, engineers and educators.
+            <a href="https://rgnlabs.in/#contact"><u>Get in touch</u></a>
+          </p>
+        </article>
+        <article class="card">
+          <h3>Reproducible experiments</h3>
+          <p>Sharing enough for others to repeat the work.</p>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      /* ADD PUBLICATIONS HERE, for example:
+ {title:"Your title",type:"Paper",date:"2027-01-15",summary:"One or two lines.",url:"papers/your-file.pdf"}, */
+      const WORKS = [];
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches,
+        tabs = $(".tabs");
+      const el = (t, text, cls) => {
+        const e = document.createElement(t);
+        e.textContent = text || "";
+        if (cls) e.className = cls;
+        return e;
+      };
+      function list(type) {
+        const items = WORKS.filter((p) => type === "All" || p.type === type);
+        $("#list").replaceChildren(
+          ...items.map((p) => {
+            const d = el("article", "", "paper"),
+              a = el("a", "Read", "btn");
+            a.href = p.url;
+            d.append(
+              el("h3", p.title),
+              el("p", `${p.type}, ${p.date}. ${p.summary}`),
+              a,
+            );
+            return d;
+          }),
+        );
+        if (!items.length)
+          $("#list").append(
+            el(
+              "p",
+              "Nothing published here yet. The first entries are on the way.",
+              "paper",
+            ),
+          );
+      }
+      for (const k of [
+        "All",
+        "Paper",
+        "Preprint",
+        "Report",
+        "Dataset",
+        "Review",
+      ]) {
+        const b = el("button", k, "btn");
+        b.setAttribute("aria-pressed", k === "All");
+        b.onclick = () => {
+          [...tabs.children].forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+          list(k);
+        };
+        tabs.append(b);
+      }
+      list("All");
+      function run() {
+        let a = +$("#seed").value >>> 0,
+          inside = 0;
+        const N = 4000,
+          g = $("#plot").getContext("2d");
+        const rand = () => {
+          a = (a + 0x6d2b79f5) >>> 0;
+          let t = Math.imul(a ^ (a >>> 15), a | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        g.clearRect(0, 0, 420, 420);
+        for (let i = 0; i < N; i++) {
+          const x = rand(),
+            y = rand(),
+            hit = x * x + y * y <= 1;
+          if (hit) inside++;
+          g.fillStyle = hit ? "#fff" : "#666";
+          g.fillRect(x * 416, 416 - y * 416, 3, 3);
+        }
+        $("#read").textContent =
+          `Seed ${+$("#seed").value >>> 0}, ${N} points. Estimate of π: ${((4 * inside) / N).toFixed(4)}.`;
+      }
+      $("#run").onclick = run;
+      run();
+      const cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        mx = 0;
+      const S = Array.from({ length: 26 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random() * 0.7,
+      }));
+      function draw(t) {
+        c.clearRect(0, 0, W, H);
+        S.forEach((q, i) => {
+          const w = q.z * 70,
+            h = w * 1.35,
+            x = q.x * W + mx * q.z * 55,
+            y =
+              ((((q.y * H - scrollY * q.z * 0.3 - t * q.z * 0.008) %
+                (H + 200)) +
+                H +
+                200) %
+                (H + 200)) -
+              100;
+          c.save();
+          c.translate(x, y);
+          c.rotate(Math.sin(t / 3000 + i) * 0.2);
+          c.strokeStyle = `rgba(255,255,255,${q.z * 0.13})`;
+          c.strokeRect(-w / 2, -h / 2, w, h);
+          c.beginPath();
+          for (let k = 1; k < 7; k++) {
+            c.moveTo(-w / 2 + 7, -h / 2 + (k * h) / 7);
+            c.lineTo(w / 2 - 7 - (k % 3) * w * 0.15, -h / 2 + (k * h) / 7);
+          }
+          c.stroke();
+          c.restore();
+        });
+        if (!still) requestAnimationFrame(draw);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        if (still) draw(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(draw);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
