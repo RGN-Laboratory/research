@@ -251,7 +251,7 @@
     <section>
       <h2>A reproducible experiment</h2>
       <p style="margin-bottom: 18px">
-        Estimate π by scattering random points over a square. The same seed
+        Estimate Ï€ by scattering random points over a square. The same seed
         always gives the same points and the same answer, so anyone can check
         the result.
       </p>
@@ -309,7 +309,7 @@
     <footer>
       <span>© 2026 RGN Laboratory. All rights reserved.</span
       ><a href="https://github.com/RGN-Laboratory">GitHub</a>
-    </footer>
+    <nav aria-label="RGN legal pages" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;width:100%;margin-top:1rem;padding-top:1rem;border-top:1px solid #333"><a href="https://rgnlabs.in/about.html">About Us</a><a href="https://rgnlabs.in/contact.html">Contact Us</a><a href="https://rgnlabs.in/privacy-policy.html">Privacy Policy</a><a href="https://rgnlabs.in/terms.html">Terms</a><a href="https://rgnlabs.in/disclaimer.html">Disclaimer</a><a href="https://rgnlabs.in/cookie-policy.html">Cookie Policy</a><a href="https://rgnlabs.in/editorial-policy.html">Editorial Policy</a></nav></footer>
     <script>
       /* ADD PUBLICATIONS HERE, for example:
  {title:"Your title",type:"Paper",date:"2027-01-15",summary:"One or two lines.",url:"papers/your-file.pdf"}, */
@@ -387,7 +387,7 @@
           g.fillRect(x * 416, 416 - y * 416, 3, 3);
         }
         $("#read").textContent =
-          `Seed ${+$("#seed").value >>> 0}, ${N} points. Estimate of π: ${((4 * inside) / N).toFixed(4)}.`;
+          `Seed ${+$("#seed").value >>> 0}, ${N} points. Estimate of Ï€: ${((4 * inside) / N).toFixed(4)}.`;
       }
       $("#run").onclick = run;
       run();
